@@ -1,0 +1,6 @@
+{
+  "name": "Kataragama – The Sacred City of Sri Lanka",
+  "description": "An immersive cinematic 3D tourism and cultural experience exploring Kataragama, Sri Lanka — its sacred temples, living heritage, Menik Ganga, Yala wildlife, and bilingual English & Sinhala storytelling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

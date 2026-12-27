@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-midnight: #06070a;
+  --color-midnight-soft: #0c0e14;
+  --color-sacred-gold: #d4af37;
+  --color-sacred-gold-bright: #e8c766;
+  --color-warm-sand: #e7dfd2;
+  --color-forest-green: #2f6f4e;
+  --color-sunset-orange: #d96b27;
+  --color-premium-white: #f8f6f2;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+  --font-sinhala: "Noto Sans Sinhala", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #06070a;
+    color: #f8f6f2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #06070a;
+    color: #f8f6f2;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  html[lang="si"] body {
+    font-family: var(--font-sinhala);
+    letter-spacing: 0.005em;
+  }
+
+  html[lang="si"] .font-display-lang {
+    font-family: var(--font-sinhala);
+    letter-spacing: 0;
+  }
+
+  html[lang="si"] .uppercase {
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  html[lang="en"] .font-display-lang {
+    font-family: var(--font-display);
+  }
+}
+
+/* Vision Pro-inspired frosted glass surfaces (for DOM layers over imagery/dark canvas) */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(16, 18, 25, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.glass-nav {
+  background: rgba(8, 10, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+/* Lightweight translucent dock surface without backdrop-filter for smooth WebGL compositing */
+.webgl-dock-surface {
+  background: rgba(10, 12, 18, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Hero subtle Ken Burns atmospheric movement */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Infinite horizontal gallery tracks moving in opposite directions */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.gallery-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 52s linear infinite;
+  will-change: transform;
+}
+
+.gallery-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 58s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-wrap:hover .gallery-track-left,
+.gallery-marquee-wrap:hover .gallery-track-right,
+.gallery-marquee-wrap:focus-within .gallery-track-left,
+.gallery-marquee-wrap:focus-within .gallery-track-right {
+  animation-play-state: paused;
+}
+
+/* Hairline shimmer on primary hero button */
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: goldShimmer 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Subtle float animation for hero scroll chevron */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 2.8s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .gallery-track-left,
+  .gallery-track-right,
+  .btn-gold-shimmer::after,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}
+
+/* Custom Leaflet dark theme integration */
+.leaflet-container {
+  background: #090b10 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.kataragama-osm-dark {
+  filter: invert(92%) hue-rotate(188deg) brightness(82%) contrast(94%) saturate(58%);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(12, 14, 20, 0.88) !important;
+  color: #e7dfd2 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(212, 175, 55, 0.22) !important;
+  color: #f8f6f2 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(6, 7, 10, 0.76) !important;
+  color: rgba(231, 223, 210, 0.65) !important;
+  font-size: 10px !important;
+  border-top-left-radius: 8px;
+}
+
+.leaflet-control-attribution a {
+  color: #d4af37 !important;
+}
+
+.kataragama-marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid #f8f6f2;
+  background: #d4af37;
+  box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.22), 0 8px 22px rgba(0, 0, 0, 0.6);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kataragama-marker-pin--active {
+  transform: scale(1.25);
+  background: #d96b27;
+  box-shadow: 0 0 0 8px rgba(217, 107, 39, 0.28), 0 10px 28px rgba(0, 0, 0, 0.75);
+}
+
+/* Perspective container for 3D tilt hover cards */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.48);
+}
